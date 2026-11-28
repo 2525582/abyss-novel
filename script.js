@@ -30,19 +30,19 @@ core: { label: "アビス・コア", credit: "VOICEVOX:あいえるたん", file
 
 /* 登場対象 */
 const CHARACTERS = {
-chrono: { name: "NO.01 クロノ", img: "images/chrono.jpg", color: "#9fd8e8", cls: "EUCLID"},
-alice: { name: "NO.04 アリス", img: "images/alice.jpg", color: "#f0b8d8", cls: "KETER"},
-nox: { name: "NO.07 ノクス", img: "images/nox.jpg", color: "#8f9bb8", cls: "EUCLID"},
-alias: { name: "NO.09 仮名2025", img: "images/alias.jpg", color: "#ff8f9d", cls: "APOLLYON"},
-echo: { name: "NO.11 エコー", img: "images/echo.jpg", color: "#a8e6b0", cls: "EUCLID"},
-replica: { name: "NO.13 レプリカ", img: "images/replica.jpg", color: "#d8d2f0", cls: "KETER"},
-veil: { name: "NO.15 ヴェール", img: "images/veil.jpg", color: "#ffe1a8", cls: "KETER"},
-gravity: { name: "NO.19 グラビティ", img: "images/gravity.jpg", color: "#c9a8f0", cls: "KETER"},
-oracle: { name: "NO.24 オラクル", img: "images/oracle.jpg", color: "#a8f0e0", cls: "SAFE"},
-core: { name: "NO.99 アビス・コア", img: "images/core.jpg", color: "#ff6b7a", cls: "APOLLYON"},
-system: { name: "SYSTEM", img: "", color: "#7fd4c1"},
-prev: { name: "前任観測者（記録）", img: "", color: "#e8c877"},
-none: { name: "", img: "", color: "#f2f5fa"}
+chrono: { name: "NO.01 クロノ", img: "images/chrono.jpg", color: "#9fd8e8", cls: "EUCLID", cam: "CAM 01", sector: "CONTAINMENT A-01", status: "収容状態：安定", pos: "center 22%"},
+alice: { name: "NO.04 アリス", img: "images/alice.jpg", color: "#f0b8d8", cls: "KETER", cam: "CAM 04", sector: "CONTAINMENT B-04", status: "収容状態：鏡面監視中", pos: "center 18%"},
+nox: { name: "NO.07 ノクス", img: "images/nox.jpg", color: "#8f9bb8", cls: "EUCLID", cam: "CAM 07", sector: "CONTAINMENT C-07", status: "収容状態：光量制限下で監視", pos: "center 26%"},
+alias: { name: "NO.09 仮名2025", img: "images/alias.jpg", color: "#ff8f9d", cls: "APOLLYON", cam: "CAM 09", sector: "CONTAINMENT X-09", status: "収容状態：厳重監視", pos: "center 20%"},
+echo: { name: "NO.11 エコー", img: "images/echo.jpg", color: "#a8e6b0", cls: "EUCLID", cam: "CAM 11", sector: "CONTAINMENT D-11", status: "収容状態：音響監視中", pos: "center 22%"},
+replica: { name: "NO.13 レプリカ", img: "images/replica.jpg", color: "#d8d2f0", cls: "KETER", cam: "CAM 13", sector: "CONTAINMENT E-13", status: "収容状態：模倣観測中", pos: "center 20%"},
+veil: { name: "NO.15 ヴェール", img: "images/veil.jpg", color: "#ffe1a8", cls: "KETER", cam: "CAM 15", sector: "CONTAINMENT F-15", status: "収容状態：認知影響・注意", pos: "center 16%"},
+gravity: { name: "NO.19 グラビティ", img: "images/gravity.jpg", color: "#c9a8f0", cls: "KETER", cam: "CAM 19", sector: "CONTAINMENT G-19", status: "収容状態：重力場監視中", pos: "center 22%"},
+oracle: { name: "NO.24 オラクル", img: "images/oracle.jpg", color: "#a8f0e0", cls: "SAFE", cam: "CAM 24", sector: "CONTAINMENT H-24", status: "収容状態：演算監視中", pos: "center 18%"},
+core: { name: "NO.99 アビス・コア", img: "images/core.jpg", color: "#ff6b7a", cls: "APOLLYON", cam: "CAM 99", sector: "SECTOR OMEGA", status: "収容状態：施設と同期中", pos: "center 20%"},
+system: { name: "SYSTEM", img: "", color: "#7fd4c1", cam: "SYS", sector: "FACILITY NETWORK", status: "音声回線：接続中", feedTitle: "SYSTEM ANNOUNCE", feedSub: "施設システム"},
+prev: { name: "前任観測者（記録）", img: "", color: "#e8c877", cam: "ARCHIVE", sector: "RECORD ARCHIVE", status: "再生中：過去記録", feedTitle: "ARCHIVE LOG", feedSub: "前任観測者の記録"},
+none: { name: "", img: "", color: "#f2f5fa", cam: "CAM --", sector: "OBSERVATION ROOM", status: "収容状態：待機中", feedTitle: "NO FEED", feedSub: "観測室"}
 };
 
 /* 章の定義（開始ノード） */
@@ -476,10 +476,12 @@ const CHAPTER_KEY = "abyssNovelChaptersV1";
 const SPEEDS = [ {label:"速度：遅い", ms:46}, {label:"速度：普通", ms:26}, {label:"速度：速い", ms:10} ];
 
 const $ = (s) => document.querySelector(s);
-const stage = $("#stage"), charImg = $("#charImg"), namePlate = $("#namePlate"),
+const stage = $("#stage"), monImg = $("#monImg"), namePlate = $("#namePlate"),
       textEl = $("#dialogueText"), choiceBox = $("#choiceBox"), sceneLabel = $("#sceneLabel"),
       chapterLabel = $("#chapterLabel"), voiceBtn = $("#btnPlayVoice"),
-      charFrame = $("#charFrame"), charNo = $("#charNo"), charClass = $("#charClass"),
+      monitor = $("#monitor"), monCam = $("#monCam"), monSubject = $("#monSubject"),
+      monSector = $("#monSector"), monClass = $("#monClass"), monStatus = $("#monStatus"),
+      noFeed = $("#noFeed"), noFeedTitle = $("#noFeed .no-feed-main"), noFeedSub = $("#noFeedSub"),
       chapterCard = $("#chapterCard");
 
 let state = null;
@@ -531,7 +533,7 @@ function condOk(c){
   return true;
 }
 
-function setSpeaker(who){
+function setSpeaker(who, node){
   const ch = CHARACTERS[who] || CHARACTERS.none;
   namePlate.textContent = ch.name || "";
   namePlate.style.color = ch.color;
@@ -539,19 +541,29 @@ function setSpeaker(who){
   namePlate.style.borderLeftColor = ch.color;
   if(who === currentSpeaker) return;
   currentSpeaker = who;
+  /* モニター上部バーは話者に合わせて即時更新する */
+  monitor.style.setProperty("--char-color", ch.color);
+  monCam.textContent = ch.cam || "CAM --";
+  monSubject.textContent = ch.img ? ch.name : (ch.feedTitle || "NO FEED");
+  monSector.textContent = ch.sector || "";
+  monClass.textContent = ch.cls ? ("CLASS: " + ch.cls) : "CLASS: --";
+  monStatus.textContent = ch.status || "";
   if(ch.img){
-    charImg.classList.add("fade");
+    /* 収容モニター映像：記録写真をフィードとしてクロスフェード表示 */
+    monImg.classList.add("fade");
     setTimeout(()=>{
-      charImg.src = ch.img;
-      charFrame.style.setProperty("--char-color", ch.color);
-      charNo.textContent = ch.name;
-      charClass.textContent = ch.cls ? ("CLASS: " + ch.cls) : "";
-      charFrame.hidden = false; charImg.hidden = false;
-      charImg.classList.remove("fade");
-    }, 180);
+      monImg.src = ch.img;
+      monImg.style.objectPosition = ch.pos || "center 22%";
+      noFeed.hidden = true;
+      monImg.hidden = false;
+      monImg.classList.remove("fade");
+    }, 200);
   } else {
-    charImg.classList.add("fade");
-    setTimeout(()=>{ charFrame.hidden = true; charImg.hidden = true; }, 180);
+    /* 地の文・システム等は無信号パネル（施設表示）にする */
+    monImg.classList.add("fade");
+    noFeedTitle.textContent = ch.feedTitle || "NO FEED";
+    noFeedSub.textContent = (node && node.label) ? node.label : (ch.feedSub || "観測室");
+    setTimeout(()=>{ monImg.hidden = true; noFeed.hidden = false; }, 200);
   }
 }
 
@@ -628,7 +640,7 @@ function renderLineBody(node, line){
   const chap = CHAPTERS.find(c=>c.id===node.chapter);
   chapterLabel.textContent = chap ? (chap.label + " — " + chap.title) : "";
   unlockChapter(node.chapter);
-  setSpeaker(line.who);
+  setSpeaker(line.who, node);
   choiceBox.hidden = true; choiceBox.innerHTML = "";
   voiceBtn.hidden = !line.voice;
   playVoice(line.voice);

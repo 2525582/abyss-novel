@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ABYSS — 観測記録ノベル</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -57,10 +57,26 @@
   <div id="stage" class="stage scene-facility">
     <div class="stage-shade"></div>
 
-    <div id="charFrame" class="char-frame" hidden>
-      <span class="cf-corner tl"></span><span class="cf-corner tr"></span><span class="cf-corner bl"></span><span class="cf-corner br"></span>
-      <div class="char-caption"><span id="charNo" class="char-no"></span><span id="charClass" class="char-class"></span></div>
-      <img id="charImg" class="char-img" alt="" hidden>
+    <div id="monitor" class="monitor">
+      <span class="mon-corner tl"></span><span class="mon-corner tr"></span><span class="mon-corner bl"></span><span class="mon-corner br"></span>
+      <div class="monitor-topbar">
+        <span id="monCam" class="mon-cam">CAM --</span>
+        <span id="monSubject" class="mon-subject">NO FEED</span>
+        <span id="monSector" class="mon-sector">OBSERVATION ROOM</span>
+      </div>
+      <div class="monitor-screen">
+        <img id="monImg" class="mon-img" alt="" hidden>
+        <div id="noFeed" class="no-feed">
+          <p class="no-feed-main">NO FEED</p>
+          <p id="noFeedSub" class="no-feed-sub">観測室</p>
+          <p class="no-feed-code">SIGNAL — STANDBY</p>
+        </div>
+      </div>
+      <div class="monitor-status">
+        <span id="monClass" class="mon-status-item">CLASS: --</span>
+        <span id="monStatus" class="mon-status-item">収容状態：待機中</span>
+        <span class="mon-feed-label">MONITOR FEED — CONTAINMENT ROOM</span>
+      </div>
     </div>
 
     <div class="game-topbar">
@@ -164,6 +180,6 @@
   </div>
 </div>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

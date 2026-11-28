@@ -10,10 +10,19 @@ ABYSS組（全10体）を題材にした、ブラウザで遊べるノベルゲ�
 | ファイル | 内容 |
 |---|---|
 | `index.html` | 画面（タイトル／ゲーム／LOG／CHAPTER／CREDITS／ENDING） |
-| `style.css` | デザイン（`index.html` から `style.css?v=1` で読み込み） |
-| `script.js` | 物語データ（STORY）とノベルエンジン（`script.js?v=1`） |
-| `images/` | 対象10体の立ち絵（chrono / alice / nox / alias / echo / replica / veil / gravity / oracle / core） |
+| `style.css` | デザイン（`index.html` から `style.css?v=4` で読み込み） |
+| `script.js` | 物語データ（STORY）とノベルエンジン（`script.js?v=4`） |
+| `images/` | 対象10体の記録写真（chrono / alice / nox / alias / echo / replica / veil / gravity / oracle / core）。立ち絵ではなく、監視モニター映像として表示する |
 | `voices/` | 音声ファイル置き場（現在は空。README.txt あり） |
+
+## 見せ方（v4：収容モニター方式）
+
+立ち絵は使わない。観測者はモニター越しに対象と会う設定なので、記録写真を「収容室の監視モニター映像（MONITOR FEED）」として画面上部のモニターパネルに表示する。
+
+- モニター上部バー：CAM番号／対象番号・名前／セクター。下部ストリップ：クラスと収容状態。
+- 話者が変わると映像はクロスフェードで切り替わる（演出は切り替え時のみ。点滅・フリッカーなし）。
+- 地の文・システム音声など映像のない場面は、無信号パネル（NO FEED／SYSTEM ANNOUNCE／ARCHIVE LOG）を表示する。
+- 将来、全員分の立ち絵が用意できたら、`images/` の差し替えや表示方式の変更で対応できる（物語データ・セーブ形式には影響しない）。
 
 ※ `style.css` / `script.js` を更新したら、`index.html` の `?v=` 番号も一緒に上げること（古いキャッシュ対策）。
 
