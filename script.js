@@ -30,16 +30,16 @@ core: { label: "アビス・コア", credit: "VOICEVOX:あいえるたん", file
 
 /* 登場対象 */
 const CHARACTERS = {
-chrono: { name: "NO.01 クロノ", img: "images/chrono.jpg", color: "#9fd8e8"},
-alice: { name: "NO.04 アリス", img: "images/alice.jpg", color: "#f0b8d8"},
-nox: { name: "NO.07 ノクス", img: "images/nox.jpg", color: "#8f9bb8"},
-alias: { name: "NO.09 仮名2025", img: "images/alias.jpg", color: "#ff8f9d"},
-echo: { name: "NO.11 エコー", img: "images/echo.jpg", color: "#a8e6b0"},
-replica: { name: "NO.13 レプリカ", img: "images/replica.jpg", color: "#d8d2f0"},
-veil: { name: "NO.15 ヴェール", img: "images/veil.jpg", color: "#ffe1a8"},
-gravity: { name: "NO.19 グラビティ", img: "images/gravity.jpg", color: "#c9a8f0"},
-oracle: { name: "NO.24 オラクル", img: "images/oracle.jpg", color: "#a8f0e0"},
-core: { name: "NO.99 アビス・コア", img: "images/core.jpg", color: "#ff6b7a"},
+chrono: { name: "NO.01 クロノ", img: "images/chrono.jpg", color: "#9fd8e8", cls: "EUCLID"},
+alice: { name: "NO.04 アリス", img: "images/alice.jpg", color: "#f0b8d8", cls: "KETER"},
+nox: { name: "NO.07 ノクス", img: "images/nox.jpg", color: "#8f9bb8", cls: "EUCLID"},
+alias: { name: "NO.09 仮名2025", img: "images/alias.jpg", color: "#ff8f9d", cls: "APOLLYON"},
+echo: { name: "NO.11 エコー", img: "images/echo.jpg", color: "#a8e6b0", cls: "EUCLID"},
+replica: { name: "NO.13 レプリカ", img: "images/replica.jpg", color: "#d8d2f0", cls: "KETER"},
+veil: { name: "NO.15 ヴェール", img: "images/veil.jpg", color: "#ffe1a8", cls: "KETER"},
+gravity: { name: "NO.19 グラビティ", img: "images/gravity.jpg", color: "#c9a8f0", cls: "KETER"},
+oracle: { name: "NO.24 オラクル", img: "images/oracle.jpg", color: "#a8f0e0", cls: "SAFE"},
+core: { name: "NO.99 アビス・コア", img: "images/core.jpg", color: "#ff6b7a", cls: "APOLLYON"},
 system: { name: "SYSTEM", img: "", color: "#7fd4c1"},
 prev: { name: "前任観測者（記録）", img: "", color: "#e8c877"},
 none: { name: "", img: "", color: "#f2f5fa"}
@@ -478,7 +478,9 @@ const SPEEDS = [ {label:"速度：遅い", ms:46}, {label:"速度：普通", ms:
 const $ = (s) => document.querySelector(s);
 const stage = $("#stage"), charImg = $("#charImg"), namePlate = $("#namePlate"),
       textEl = $("#dialogueText"), choiceBox = $("#choiceBox"), sceneLabel = $("#sceneLabel"),
-      chapterLabel = $("#chapterLabel"), voiceBtn = $("#btnPlayVoice");
+      chapterLabel = $("#chapterLabel"), voiceBtn = $("#btnPlayVoice"),
+      charFrame = $("#charFrame"), charNo = $("#charNo"), charClass = $("#charClass"),
+      chapterCard = $("#chapterCard");
 
 let state = null;
 function newState(){ return { nodeId:"p01", lineIdx:0, flags:{}, backlog:[] }; }
@@ -505,7 +507,7 @@ function refreshTitle(){
     const done = got.includes(li.dataset.end);
     li.classList.toggle("got", done);
     li.querySelector(".end-state").textContent = done ? "到達済み" : "未到達";
-    if(li.dataset.end==="record" && done) li.firstChild.textContent = "END C — 記録 ";
+    if(li.dataset.end==="record" && done){ const nm = li.querySelector(".end-name"); if(nm) nm.textContent = "記録"; }
   });
 }
 function saveGame(){
@@ -534,14 +536,22 @@ function setSpeaker(who){
   namePlate.textContent = ch.name || "";
   namePlate.style.color = ch.color;
   namePlate.style.borderColor = ch.color;
+  namePlate.style.borderLeftColor = ch.color;
   if(who === currentSpeaker) return;
   currentSpeaker = who;
   if(ch.img){
     charImg.classList.add("fade");
-    setTimeout(()=>{ charImg.src = ch.img; charImg.hidden = false; charImg.classList.remove("fade"); }, 180);
+    setTimeout(()=>{
+      charImg.src = ch.img;
+      charFrame.style.setProperty("--char-color", ch.color);
+      charNo.textContent = ch.name;
+      charClass.textContent = ch.cls ? ("CLASS: " + ch.cls) : "";
+      charFrame.hidden = false; charImg.hidden = false;
+      charImg.classList.remove("fade");
+    }, 180);
   } else {
     charImg.classList.add("fade");
-    setTimeout(()=>{ charImg.hidden = true; }, 180);
+    setTimeout(()=>{ charFrame.hidden = true; charImg.hidden = true; }, 180);
   }
 }
 
@@ -574,10 +584,45 @@ function finishType(){
   else if(autoMode){ autoTimer = setTimeout(advance, 1400); }
 }
 
+/* ---------- 章タイトルカード（画面遷移時のみ表示） ---------- */
+let shownChapterId = null, chapterCardActive = false, cardTimer = null, pendingRender = null;
+const CHAPTER_FILES = { prologue:"FILE 00", ch1:"FILE 01", ch2:"FILE 02", final:"FILE 03" };
+function showChapterCard(chap, proceed){
+  chapterCardActive = true; pendingRender = proceed;
+  $("#ccFileNo").textContent = CHAPTER_FILES[chap.id] || "FILE --";
+  $("#ccLabel").textContent = chap.label;
+  $("#ccTitle").textContent = chap.title;
+  $("#ccDesc").textContent = chap.desc || "";
+  chapterCard.classList.remove("leaving");
+  chapterCard.hidden = false;
+  clearTimeout(cardTimer);
+  cardTimer = setTimeout(dismissChapterCard, 3000);
+}
+function dismissChapterCard(){
+  if(!chapterCardActive) return;
+  clearTimeout(cardTimer);
+  chapterCardActive = false;
+  chapterCard.classList.add("leaving");
+  const proceed = pendingRender; pendingRender = null;
+  setTimeout(()=>{ chapterCard.hidden = true; chapterCard.classList.remove("leaving"); }, 460);
+  if(proceed) proceed();
+}
+chapterCard.addEventListener("click", (e)=>{ e.stopPropagation(); dismissChapterCard(); });
+
 function renderLine(){
   const node = currentNode();
   const line = node.lines[state.lineIdx];
   if(!line){ advanceNode(); return; }
+  const chap0 = CHAPTERS.find(c=>c.id===node.chapter);
+  if(chap0 && state.lineIdx === 0 && shownChapterId !== chap0.id){
+    shownChapterId = chap0.id;
+    showChapterCard(chap0, ()=> renderLineBody(node, line));
+    return;
+  }
+  renderLineBody(node, line);
+}
+
+function renderLineBody(node, line){
   stage.className = "stage " + (node.scene || "scene-facility");
   sceneLabel.textContent = node.label || "";
   const chap = CHAPTERS.find(c=>c.id===node.chapter);
@@ -619,6 +664,7 @@ function advanceNode(){
   }
 }
 function advance(){
+  if(chapterCardActive){ dismissChapterCard(); return; }
   if(typing){ finishType(); return; }
   const node = currentNode();
   if(node.choices && state.lineIdx >= node.lines.length - 1) return; /* 選択待ち */
@@ -630,6 +676,8 @@ function showEnding(ending){
   const got = loadEndings();
   if(!got.includes(ending.id)){ got.push(ending.id); localStorage.setItem(END_KEY, JSON.stringify(got)); }
   localStorage.removeItem(SAVE_KEY);
+  const stampMap = { seal:"END A", collapse:"END B", record:"END C" };
+  $("#endingStamp").textContent = stampMap[ending.id] || "END";
   $("#endingTitle").textContent = ending.title;
   $("#endingText").textContent = ending.text;
   $("#endingOverlay").hidden = false;
@@ -639,6 +687,7 @@ function showEnding(ending){
 function startGame(nodeId){
   state = newState();
   if(nodeId) state.nodeId = nodeId;
+  shownChapterId = null;
   showScreen("gameScreen");
   saveGame(); renderLine();
 }
@@ -648,6 +697,8 @@ function continueGame(){
     if(!s) return;
     state = newState();
     state.nodeId = s.nodeId; state.flags = s.flags||{}; state.backlog = s.backlog||[];
+    const savedNode = STORY[state.nodeId];
+    shownChapterId = savedNode ? savedNode.chapter : null; /* 続きからはカードを出さない */
     showScreen("gameScreen"); renderLine();
   } catch(e){ /* 保存データ破損時は無視 */ }
 }
@@ -725,5 +776,15 @@ document.addEventListener("keydown", (e)=>{
     e.preventDefault(); advance();
   }
 });
+$("#gameToolbar").addEventListener("click", (e)=>{ e.stopPropagation(); });
+
+/* タイトル背景：対象の記録写真を訪問ごとにランダム表示（ABYSS端末の起動画面と同仕様） */
+(function initTitlePhoto(){
+  const imgs = Object.values(CHARACTERS).map(c=>c.img).filter(Boolean);
+  if(!imgs.length) return;
+  const pick = imgs[Math.floor(Math.random()*imgs.length)];
+  const el = $("#titlePhoto");
+  el.src = pick; el.hidden = false;
+})();
 
 refreshTitle();

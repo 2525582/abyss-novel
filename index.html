@@ -4,32 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ABYSS — 観測記録ノベル</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
 <!-- ===== TITLE ===== -->
 <section id="titleScreen" class="screen active">
-  <div class="title-bg"></div>
+  <div class="title-bg">
+    <img id="titlePhoto" class="title-photo" alt="" hidden>
+    <div class="title-shade"></div>
+    <div class="title-frame" aria-hidden="true"><span class="tf-corner tl"></span><span class="tf-corner tr"></span><span class="tf-corner bl"></span><span class="tf-corner br"></span></div>
+  </div>
   <div class="title-inner">
+    <div class="title-fileline">
+      <span>CONTAINMENT ARCHIVE</span>
+      <span class="tfl-sep"></span>
+      <span>FILE NO. 00-OBS</span>
+      <span class="tfl-sep"></span>
+      <span>ACCESS: OBSERVER ONLY</span>
+    </div>
     <p class="title-kicker">ABYSS // OBSERVATION NOVEL</p>
     <h1 class="title-main">ABYSS<br><span>観測記録ノベル</span></h1>
+    <p class="title-vol">VOL. 01 — 観測記録・第一期</p>
     <p class="title-sub">前任観測者は、行方不明。<br>未読ログに残されていたのは、一行だけだった。<br>「まってたよ」</p>
     <nav class="title-menu">
-      <button id="btnStart" class="menu-btn primary">START<span>はじめから</span></button>
-      <button id="btnContinue" class="menu-btn" disabled>CONTINUE<span>つづきから</span></button>
-      <button id="btnChapters" class="menu-btn">CHAPTER<span>章を選ぶ</span></button>
-      <button id="btnCredits" class="menu-btn">CREDITS<span>クレジット</span></button>
+      <button id="btnStart" class="menu-btn primary"><span class="menu-no">01</span><span class="menu-label">START</span><span class="menu-jp">はじめから</span></button>
+      <button id="btnContinue" class="menu-btn" disabled><span class="menu-no">02</span><span class="menu-label">CONTINUE</span><span class="menu-jp">つづきから</span></button>
+      <button id="btnChapters" class="menu-btn"><span class="menu-no">03</span><span class="menu-label">CHAPTER</span><span class="menu-jp">章を選ぶ</span></button>
+      <button id="btnCredits" class="menu-btn"><span class="menu-no">04</span><span class="menu-label">CREDITS</span><span class="menu-jp">クレジット</span></button>
     </nav>
     <div class="end-collection">
-      <p class="end-collection-title">END COLLECTION</p>
+      <div class="end-collection-head">
+        <p class="end-collection-title">END COLLECTION</p>
+        <p class="end-collection-code">RECORDS 03 — SEALED</p>
+      </div>
       <ul id="endList">
-        <li data-end="seal">END A — 封印 <span class="end-state">未到達</span></li>
-        <li data-end="collapse">END B — 崩壊 <span class="end-state">未到達</span></li>
-        <li data-end="record">END C — ??? <span class="end-state">未到達</span></li>
+        <li data-end="seal"><span class="end-code">END A</span><span class="end-name">封印</span><span class="end-state">未到達</span></li>
+        <li data-end="collapse"><span class="end-code">END B</span><span class="end-name">崩壊</span><span class="end-state">未到達</span></li>
+        <li data-end="record"><span class="end-code">END C</span><span class="end-name">???</span><span class="end-state">未到達</span></li>
       </ul>
     </div>
-    <p class="title-author">原作・制作：ぱんだ</p>
+    <div class="title-foot">
+      <span class="title-rule"></span>
+      <p class="title-author">原作・制作：ぱんだ</p>
+      <p class="title-foot-code">DEEP CONTAINMENT FACILITY — SECTOR OMEGA</p>
+    </div>
   </div>
 </section>
 
@@ -37,12 +56,36 @@
 <section id="gameScreen" class="screen">
   <div id="stage" class="stage scene-facility">
     <div class="stage-shade"></div>
-    <img id="charImg" class="char-img" alt="" hidden>
-    <div id="sceneLabel" class="scene-label"></div>
+
+    <div id="charFrame" class="char-frame" hidden>
+      <span class="cf-corner tl"></span><span class="cf-corner tr"></span><span class="cf-corner bl"></span><span class="cf-corner br"></span>
+      <div class="char-caption"><span id="charNo" class="char-no"></span><span id="charClass" class="char-class"></span></div>
+      <img id="charImg" class="char-img" alt="" hidden>
+    </div>
 
     <div class="game-topbar">
-      <span id="chapterLabel" class="chapter-label">PROLOGUE</span>
-      <div class="topbar-btns">
+      <div class="chapter-block">
+        <span class="chapter-block-code">OBSERVATION LOG</span>
+        <span id="chapterLabel" class="chapter-label">PROLOGUE</span>
+      </div>
+      <span id="sceneLabel" class="scene-label"></span>
+    </div>
+
+    <div id="choiceBox" class="choice-box" hidden></div>
+
+    <div id="chapterCard" class="chapter-card" hidden>
+      <div class="cc-inner">
+        <p class="cc-kicker">CONTAINMENT ARCHIVE — <span id="ccFileNo">FILE 00</span></p>
+        <p id="ccLabel" class="cc-label"></p>
+        <h2 id="ccTitle" class="cc-title"></h2>
+        <span class="cc-rule"></span>
+        <p id="ccDesc" class="cc-desc"></p>
+        <p class="cc-note">TAP TO OPEN RECORD</p>
+      </div>
+    </div>
+
+    <div id="dialogue" class="dialogue">
+      <div id="gameToolbar" class="game-toolbar">
         <button id="btnVoice" class="tool-btn" title="ボイス ON/OFF">VOICE ON</button>
         <button id="btnAuto" class="tool-btn" title="オート再生">AUTO OFF</button>
         <button id="btnLog" class="tool-btn">LOG</button>
@@ -50,11 +93,6 @@
         <button id="btnSave" class="tool-btn">SAVE</button>
         <button id="btnTitle" class="tool-btn">TITLE</button>
       </div>
-    </div>
-
-    <div id="choiceBox" class="choice-box" hidden></div>
-
-    <div id="dialogue" class="dialogue">
       <div class="name-row">
         <span id="namePlate" class="name-plate"> </span>
         <button id="btnPlayVoice" class="voice-btn" hidden>VOICE</button>
@@ -83,10 +121,13 @@
 
 <!-- ===== CREDITS OVERLAY ===== -->
 <div id="creditsOverlay" class="overlay" hidden>
-  <div class="overlay-panel">
+  <div class="overlay-panel record-panel">
     <div class="overlay-head"><h2>CREDITS</h2><button class="close-btn" data-close="creditsOverlay">閉じる</button></div>
     <div class="credits-body">
-      <p class="credits-game">ABYSS — 観測記録ノベル</p>
+      <div class="record-head">
+        <p class="credits-game">ABYSS — 観測記録ノベル</p>
+        <p class="record-code">DOCUMENT NO. 00-CR / ARCHIVE COPY</p>
+      </div>
       <dl>
         <dt>原作・制作</dt><dd>ぱんだ</dd>
         <dt>登場する対象</dt><dd>NO.01 クロノ / NO.04 アリス / NO.07 ノクス / NO.09 仮名2025 / NO.11 エコー / NO.13 レプリカ / NO.15 ヴェール / NO.19 グラビティ / NO.24 オラクル / NO.99 アビス・コア</dd>
@@ -111,14 +152,18 @@
 
 <!-- ===== ENDING OVERLAY ===== -->
 <div id="endingOverlay" class="overlay" hidden>
-  <div class="overlay-panel ending-panel">
+  <div class="overlay-panel ending-panel record-panel">
+    <div class="ending-doc-head">
+      <p class="record-code">SEALED RECORD — FINAL REPORT</p>
+      <p id="endingStamp" class="end-stamp">END A</p>
+    </div>
     <p id="endingKicker" class="ending-kicker">ENDING</p>
     <h2 id="endingTitle"></h2>
     <p id="endingText"></p>
-    <button id="btnEndingTitle" class="menu-btn primary">タイトルへ戻る</button>
+    <button id="btnEndingTitle" class="menu-btn primary"><span class="menu-no">—</span><span class="menu-label">TITLE</span><span class="menu-jp">タイトルへ戻る</span></button>
   </div>
 </div>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
