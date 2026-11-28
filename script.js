@@ -68,11 +68,11 @@ p01: { chapter:"prologue", scene:"scene-facility", label:"観測室 — 深夜 0
   {who:"none", text:"地下、何階分も下。エレベーターの表示は、途中で数字をやめた。"},
   {who:"none", text:"ここが統合収容施設「ABYSS」。表向き、この施設は存在しない。"},
   {who:"none", text:"私の仕事は「観測者」。収容された十体の対象を、モニター越しに見続けること。ただ、それだけのはずだった。"},
-  {who:"system", text:"ようこそ、観測者。生体認証を確認しました。新規観測者として登録します。", voice:""},
-  {who:"system", text:"前任観測者の登録は、現在、応答がありません。本日より、あなたが唯一の観測者です。", voice:""},
+  {who:"system", text:"ようこそ、観測者。生体認証を確認しました。新規観測者として登録します。", voice:"system-001.mp3"},
+  {who:"system", text:"前任観測者の登録は、現在、応答がありません。本日より、あなたが唯一の観測者です。", voice:"system-002.mp3"},
   {who:"none", text:"前任者。引継ぎの資料には、名前の欄が黒塗りになっていた。"},
   {who:"none", text:"退職したのか、異動したのか。それすら書かれていない。"},
-  {who:"system", text:"観測室の端末に、未読の記録が1件あります。前任観測者の端末から、あなた宛てに残されたものです。", voice:""},
+  {who:"system", text:"観測室の端末に、未読の記録が1件あります。前任観測者の端末から、あなた宛てに残されたものです。", voice:"system-003.mp3"},
   {who:"none", text:"画面の隅で、未読マークが静かに点滅している。開くべきか、一瞬だけ迷った。"},
 ], next:"p02" },
 
@@ -81,9 +81,9 @@ p02: { chapter:"prologue", scene:"scene-dark", label:"未読ログ", lines:[
   {who:"prev", text:"まってたよ"},
   {who:"none", text:"送信日時は、3日前。前任者が「応答なし」になった、その日だ。"},
   {who:"none", text:"待っていた、とは誰を。私を、か。この椅子に座るはずだった、誰かを、か。"},
-  {who:"system", text:"お知らせします。その記録の送信元は、施設内部ではありません。……訂正します。送信元の特定に失敗しました。", voice:""},
+  {who:"system", text:"お知らせします。その記録の送信元は、施設内部ではありません。……訂正します。送信元の特定に失敗しました。", voice:"system-004.mp3"},
   {who:"none", text:"システムの声が、一瞬だけ乱れた気がした。"},
-  {who:"system", text:"観測業務を開始してください。対象は全10体。危険度の高い対象から、順に状態を確認することを推奨します。", voice:""},
+  {who:"system", text:"観測業務を開始してください。対象は全10体。危険度の高い対象から、順に状態を確認することを推奨します。", voice:"system-005.mp3"},
   {who:"none", text:"モニターに、十の区画が並ぶ。NO.01から、NO.99まで。"},
   {who:"none", text:"どの区画も静かだ。静かすぎる。まるで、全員がこちらを見ているみたいに。"},
 ], choices:[
@@ -103,7 +103,7 @@ p03: { chapter:"prologue", scene:"scene-monitor", label:"NO.01 区画", lines:[
 
 p04: { chapter:"prologue", scene:"scene-monitor", label:"記録検索", lines:[
   {who:"none", text:"端末で送信元を検索する。結果は、すぐに返ってきた。"},
-  {who:"system", text:"該当する記録はありません。そのログは、存在しないものとして処理されます。", voice:""},
+  {who:"system", text:"該当する記録はありません。そのログは、存在しないものとして処理されます。", voice:"system-006.mp3"},
   {who:"none", text:"存在しない。なのに、私は確かに読んだ。「まってたよ」と。"},
   {who:"none", text:"履歴を遡ると、前任者の観測記録は3日前で途切れていた。最後の記録だけ、文章が途中で終わっている。"},
   {who:"prev", text:"3日目。対象NO.09が、こちらの名前を呼んだ。名乗っていないのに。次にモニターを見る時は、"},
@@ -114,10 +114,10 @@ p04: { chapter:"prologue", scene:"scene-monitor", label:"記録検索", lines:[
 ], next:"p05", set:{metAliasEarly:true} },
 
 p05: { chapter:"prologue", scene:"scene-facility", label:"観測室", lines:[
-  {who:"system", text:"観測者へ。明朝より、定時面会を開始します。対象との会話は、すべて記録されます。", voice:""},
-  {who:"system", text:"注意事項を読み上げます。対象の言葉を、すべて信じないこと。対象の言葉を、すべて疑わないこと。", voice:""},
+  {who:"system", text:"観測者へ。明朝より、定時面会を開始します。対象との会話は、すべて記録されます。", voice:"system-007.mp3"},
+  {who:"system", text:"注意事項を読み上げます。対象の言葉を、すべて信じないこと。対象の言葉を、すべて疑わないこと。", voice:"system-008.mp3"},
   {who:"none", text:"矛盾した注意事項だ、と思った。システムは続ける。"},
-  {who:"system", text:"そして。モニターの向こうから名前を呼ばれても、すぐには返事をしないこと。以上です。よい観測を。", voice:""},
+  {who:"system", text:"そして。モニターの向こうから名前を呼ばれても、すぐには返事をしないこと。以上です。よい観測を。", voice:"system-009.mp3"},
   {who:"none", text:"初日は、こうして終わった。……終わった、はずだった。"},
   {who:"none", text:"端末を落とす直前、新しい未読が1件、増えていた。差出人不明。本文は空。"},
   {who:"none", text:"ただ、件名だけがあった。"},
@@ -132,7 +132,7 @@ p06: { chapter:"prologue", scene:"scene-dark", label:"観測室 — 深夜 2:00"
   {who:"nox", text:"かげはね、嘘をつかない。君のかげは、まだ君の後ろにある。それでいい。それが、普通だ。"},
   {who:"none", text:"モニターを見直すと、影は元通りだった。私の影も、私の足元にある。"},
   {who:"none", text:"「普通」を確認しなければならない施設。それが、ここだ。"},
-  {who:"system", text:"観測者。睡眠を推奨します。明朝の面会まで、残り5時間41分です。……訂正。残り時間の計算に、誤差が生じています。", voice:""},
+  {who:"system", text:"観測者。睡眠を推奨します。明朝の面会まで、残り5時間41分です。……訂正。残り時間の計算に、誤差が生じています。", voice:"system-010.mp3"},
   {who:"none", text:"誤差。クロノの区画の時計は、今も静かに狂い続けているのだろう。"},
   {who:"none", text:"私は仮眠室の明かりを落とした。落としたはずなのに、モニターの光だけが、まぶたの裏に残った。"},
 ], next:"c01" },
@@ -140,8 +140,8 @@ p06: { chapter:"prologue", scene:"scene-dark", label:"観測室 — 深夜 2:00"
 /* ---------- CHAPTER 1 ---------- */
 c01: { chapter:"ch1", scene:"scene-facility", label:"観測室 — 2日目 朝", lines:[
   {who:"none", text:"2日目。端末の時刻は、今日は正しい。たぶん、正しい。"},
-  {who:"system", text:"定時面会を開始します。本日の対象は4体。NO.01、NO.04、NO.11、NO.24です。", voice:""},
-  {who:"system", text:"面会はモニター越しに行われます。対象の要求に応じる義務は、観測者にはありません。", voice:""},
+  {who:"system", text:"定時面会を開始します。本日の対象は4体。NO.01、NO.04、NO.11、NO.24です。", voice:"system-011.mp3"},
+  {who:"system", text:"面会はモニター越しに行われます。対象の要求に応じる義務は、観測者にはありません。", voice:"system-012.mp3"},
   {who:"none", text:"最初の面会相手は、昨夜声をかけてきた青年だった。"},
 ], next:"c02" },
 
@@ -207,7 +207,7 @@ c08: { chapter:"ch1", scene:"scene-monitor", label:"面会 — NO.11 エコー",
   {who:"echo", text:"……あたらしい、声だ。"},
   {who:"none", text:"若い声。だが、その直後に、まったく同じ声が遅れて繰り返した。"},
   {who:"echo", text:"……あたらしい、声だ。……声だ。"},
-  {who:"system", text:"注意。NO.11は聞いた音を蓄積し、再生します。過去の職員の悲鳴、および観測者の発言も再生対象です。", voice:""},
+  {who:"system", text:"注意。NO.11は聞いた音を蓄積し、再生します。過去の職員の悲鳴、および観測者の発言も再生対象です。", voice:"system-013.mp3"},
   {who:"echo", text:"たすけて。たすけて。……あれ、今のは3年前の録音。気にしないで。"},
   {who:"none", text:"笑い混じりの声で言う。今の声は、本人のものか、誰かの再生か、区別がつかない。"},
   {who:"echo", text:"ねえ観測者。あんたの声、もっと聞かせて。あんたの声は、まだ「終わってない」から、綺麗なんだ。"},
@@ -265,9 +265,9 @@ c13: { chapter:"ch1", scene:"scene-monitor", label:"面会 — NO.24 オラク�
 /* ---------- CHAPTER 2 ---------- */
 i01: { chapter:"ch2", scene:"scene-sector", label:"観測室 — 2日目 深夜", lines:[
   {who:"none", text:"深夜。仮眠室で目を閉じた、その時だった。"},
-  {who:"system", text:"警報。警報。Bセクターにて、収容異常を検知しました。観測者は、直ちに観測室へ戻ってください。", voice:""},
+  {who:"system", text:"警報。警報。Bセクターにて、収容異常を検知しました。観測者は、直ちに観測室へ戻ってください。", voice:"system-014.mp3"},
   {who:"none", text:"オラクルの予言通りだった。モニターを開くと、二つの区画で同時に異常が起きていた。"},
-  {who:"system", text:"異常発生区画は、NO.07 ノクスの区画、および NO.19 グラビティの区画です。両区画の同時対応は推奨されません。", voice:""},
+  {who:"system", text:"異常発生区画は、NO.07 ノクスの区画、および NO.19 グラビティの区画です。両区画の同時対応は推奨されません。", voice:"system-015.mp3"},
   {who:"none", text:"二つの扉。一つは正しく、一つは正しい顔をしている――オラクルの声が、頭の中で再生された。"},
   {who:"none", text:"どちらを先に確認するか。選ばなければならない。"},
 ], choices:[
@@ -314,7 +314,7 @@ i04: { chapter:"ch2", scene:"scene-facility", label:"観測室", lines:[
 i05: { chapter:"ch2", scene:"scene-facility", label:"観測室 — 記録照合", lines:[
   {who:"none", text:"警報の記録を照合した。発生源はBセクターではない。……最深部、NO.99の区画だった。"},
   {who:"none", text:"警報は、最深部から発信され、Bセクターの異常として「見せかけ」られていた。ヴェールは、それを知っていたはずだ。"},
-  {who:"system", text:"記録の照合を完了しました。最深部の活動レベルが、上昇しています。封印端末の起動準備を、推奨します。", voice:""},
+  {who:"system", text:"記録の照合を完了しました。最深部の活動レベルが、上昇しています。封印端末の起動準備を、推奨します。", voice:"system-016.mp3"},
   {who:"none", text:"端末の奥に、前任者の未送信メモが残っていた。"},
   {who:"prev", text:"封印コードの最後は「終わりの言葉」。オメガ。だが、封印が本当に正解なのか、俺には分からなくなってきた。欠片があれば、別の答えが見えるはずだ。"},
   {who:"none", text:"コードの全体像が見えた。「SEAL ABYSS-99-OMEGA」。だが、前任者は迷っていた。封印以外の答えを。"},
@@ -322,7 +322,7 @@ i05: { chapter:"ch2", scene:"scene-facility", label:"観測室 — 記録照合"
 
 i06: { chapter:"ch2", scene:"scene-facility", label:"観測室", lines:[
   {who:"none", text:"安全だと言われれば、信じたくなる。私は記録への照合を、後回しにした。"},
-  {who:"system", text:"お知らせします。最深部の活動レベルが、上昇しています。……観測者の判断により、詳細な照合は省略されました。", voice:""},
+  {who:"system", text:"お知らせします。最深部の活動レベルが、上昇しています。……観測者の判断により、詳細な照合は省略されました。", voice:"system-017.mp3"},
   {who:"none", text:"システムの声が、どこか責めるように聞こえたのは、気のせいだろうか。"},
   {who:"none", text:"それでも、封印端末の準備は進んでいく。止まる理由は、もうなかった。"},
 ], next:"i07" },
@@ -371,7 +371,7 @@ f00: { chapter:"final", scene:"scene-sector", label:"最深部への通路", lin
   {who:"alice", text:"（遠くのモニターから）観測者さん。鏡、持ってる？　持ってたら、見ないでね。今は、まだ。"},
   {who:"oracle", text:"視えています。あなたが扉の前に立つ姿が。……どちらの扉かは、まだ視えません。あなた次第です。"},
   {who:"none", text:"対象たちの声が、通路のあちこちから届く。監視する側だったはずの私が、今は見守られている。"},
-  {who:"system", text:"観測者。最深部への到達を確認しました。この先の通信は、保証されません。……よい観測を。", voice:""},
+  {who:"system", text:"観測者。最深部への到達を確認しました。この先の通信は、保証されません。……よい観測を。", voice:"system-018.mp3"},
   {who:"none", text:"扉が開く。脈打つ音が、足の裏から伝わってきた。"},
 ], next:"f01" },
 
@@ -390,7 +390,7 @@ f01: { chapter:"final", scene:"scene-seal", label:"最深部 — 封印端末前
 ], next:"f02" },
 
 f02: { chapter:"final", scene:"scene-seal", label:"封印端末", lines:[
-  {who:"system", text:"封印端末が起動しました。コードの入力、または全区画の開放、または待機が可能です。観測者の判断を、記録します。", voice:""},
+  {who:"system", text:"封印端末が起動しました。コードの入力、または全区画の開放、または待機が可能です。観測者の判断を、記録します。", voice:"system-019.mp3"},
   {who:"none", text:"端末の前に立つ。集めた欠片が、ポケットの中で熱を持っていた。"},
   {who:"none", text:"私の選択が、この施設の結末になる。"},
 ], choices:[
@@ -409,7 +409,7 @@ f_seal_try: { chapter:"final", scene:"scene-seal", label:"封印端末 — コ�
 ]},
 
 f_seal_ok: { chapter:"final", scene:"scene-seal", label:"封印実行", lines:[
-  {who:"system", text:"コードを確認しました。封印プロトコル、SEAL ABYSS-99-OMEGA。実行します。", voice:""},
+  {who:"system", text:"コードを確認しました。封印プロトコル、SEAL ABYSS-99-OMEGA。実行します。", voice:"system-020.mp3"},
   {who:"core", text:"……そうか。君は、閉じることを選んだか。"},
   {who:"alias", text:"つまらないなあ。でも、まあ。それが「正しい観測者」ってものか。"},
   {who:"none", text:"最深部の脈動が、ゆっくりと静まっていく。区画の明かりが、一つずつ落ちた。"},
@@ -419,24 +419,24 @@ f_seal_ok: { chapter:"final", scene:"scene-seal", label:"封印実行", lines:[
 ], ending:{ id:"seal", title:"END A — 封印", text:"封印は完了した。施設は眠り、対象たちは静かになった。\n正しい選択をしたはずだ。なのに、未読ログのマークは、今も消えていない。\n\n到達条件：オラクルの hint と前任者のメモで、封印コードの全体像を掴んでいた。" } },
 
 f_seal_partial: { chapter:"final", scene:"scene-seal", label:"封印実行", lines:[
-  {who:"system", text:"コードの前半を確認しました。……後半の照合に、記録の欠落があります。観測者の記憶による補完を、許可します。", voice:""},
+  {who:"system", text:"コードの前半を確認しました。……後半の照合に、記録の欠落があります。観測者の記憶による補完を、許可します。", voice:"system-021.mp3"},
   {who:"none", text:"オラクルの言葉を思い出す。名、数字、扉、終わりの言葉。扉は SEAL。終わりは――オメガ。"},
   {who:"none", text:"震える指で、残りを打ち込んだ。"},
-  {who:"system", text:"コードを確認しました。封印プロトコル、SEAL ABYSS-99-OMEGA。実行します。", voice:""},
+  {who:"system", text:"コードを確認しました。封印プロトコル、SEAL ABYSS-99-OMEGA。実行します。", voice:"system-022.mp3"},
   {who:"core", text:"……そうか。君は、閉じることを選んだか。"},
   {who:"none", text:"最深部の脈動が静まっていく。施設に、静けさが戻った。"},
   {who:"none", text:"私の観測は終わる。だが、欠片の重さだけが、ポケットに残っていた。あれは、何だったのだろう。"},
 ], ending:{ id:"seal", title:"END A — 封印", text:"封印は完了した。コードは、集めた hint から辛うじて組み上がった。\n施設は眠った。だが集めた欠片の意味は、分からないまま終わった。\n\n到達条件：封印コードの hint を集めていた。" } },
 
 f_seal_fail: { chapter:"final", scene:"scene-seal", label:"封印端末 — 照合失敗", lines:[
-  {who:"system", text:"コードが一致しません。照合に失敗しました。封印端末を、一時的にロックします。", voice:""},
+  {who:"system", text:"コードが一致しません。照合に失敗しました。封印端末を、一時的にロックします。", voice:"system-023.mp3"},
   {who:"none", text:"コードの全体像を、私は掴めていなかった。hint を集めきれていなかったのだ。"},
   {who:"core", text:"……残念だね、観測者。決める覚悟はあったのに、知る努力が足りなかった。"},
   {who:"alias", text:"さあ、どうする？　端末はもう使えない。残された道は、一つだけだよ。"},
 ], next:"f_open" },
 
 f_open: { chapter:"final", scene:"scene-dark", label:"全区画開放", lines:[
-  {who:"system", text:"警告。全区画の開放が選択されました。本当に実行しますか。……観測者の意思を、最終確認しました。", voice:""},
+  {who:"system", text:"警告。全区画の開放が選択されました。本当に実行しますか。……観測者の意思を、最終確認しました。", voice:"system-024.mp3"},
   {who:"alias", text:"はは。やるじゃないか、観測者。それでこそ、まっていた甲斐があった。"},
   {who:"none", text:"扉の開く音が、施設のあちこちで重なった。影が、音が、重さが、色が、廊下へ流れ出す。"},
   {who:"core", text:"ありがとう、観測者。わたしは、もう「心臓」ではなくなる。"},
@@ -446,7 +446,7 @@ f_open: { chapter:"final", scene:"scene-dark", label:"全区画開放", lines:[
 
 f_third: { chapter:"final", scene:"scene-seal", label:"第三の扉", lines:[
   {who:"none", text:"欠片をかざすと、端末の画面が割れたように光り、見たことのない選択肢が現れた。"},
-  {who:"system", text:"未登録プロトコルを検知しました。「記録の保存」。……この操作は、マニュアルに存在しません。", voice:""},
+  {who:"system", text:"未登録プロトコルを検知しました。「記録の保存」。……この操作は、マニュアルに存在しません。", voice:"system-025.mp3"},
   {who:"core", text:"……ああ。それだ。それが、わたしの待っていたものだ。"},
   {who:"none", text:"封印でも、解放でもない。対象たちを「記録」として残し、施設と観測者の関係を、書き換える。"},
   {who:"prev", text:"（スピーカーから、前任者の声がする）……届いたか。こんどは、まちがえなかったね。"},
