@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ABYSS — 観測記録ノベル</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<!-- ===== TITLE ===== -->
+<section id="titleScreen" class="screen active">
+  <div class="title-bg"></div>
+  <div class="title-inner">
+    <p class="title-kicker">ABYSS // OBSERVATION NOVEL</p>
+    <h1 class="title-main">ABYSS<br><span>観測記録ノベル</span></h1>
+    <p class="title-sub">前任観測者は、行方不明。<br>未読ログに残されていたのは、一行だけだった。<br>「まってたよ」</p>
+    <nav class="title-menu">
+      <button id="btnStart" class="menu-btn primary">START<span>はじめから</span></button>
+      <button id="btnContinue" class="menu-btn" disabled>CONTINUE<span>つづきから</span></button>
+      <button id="btnChapters" class="menu-btn">CHAPTER<span>章を選ぶ</span></button>
+      <button id="btnCredits" class="menu-btn">CREDITS<span>クレジット</span></button>
+    </nav>
+    <div class="end-collection">
+      <p class="end-collection-title">END COLLECTION</p>
+      <ul id="endList">
+        <li data-end="seal">END A — 封印 <span class="end-state">未到達</span></li>
+        <li data-end="collapse">END B — 崩壊 <span class="end-state">未到達</span></li>
+        <li data-end="record">END C — ??? <span class="end-state">未到達</span></li>
+      </ul>
+    </div>
+    <p class="title-author">原作・制作：ぱんだ</p>
+  </div>
+</section>
+
+<!-- ===== GAME ===== -->
+<section id="gameScreen" class="screen">
+  <div id="stage" class="stage scene-facility">
+    <div class="stage-shade"></div>
+    <img id="charImg" class="char-img" alt="" hidden>
+    <div id="sceneLabel" class="scene-label"></div>
+
+    <div class="game-topbar">
+      <span id="chapterLabel" class="chapter-label">PROLOGUE</span>
+      <div class="topbar-btns">
+        <button id="btnVoice" class="tool-btn" title="ボイス ON/OFF">VOICE ON</button>
+        <button id="btnAuto" class="tool-btn" title="オート再生">AUTO OFF</button>
+        <button id="btnLog" class="tool-btn">LOG</button>
+        <button id="btnSpeed" class="tool-btn" title="文字表示速度">速度：普通</button>
+        <button id="btnSave" class="tool-btn">SAVE</button>
+        <button id="btnTitle" class="tool-btn">TITLE</button>
+      </div>
+    </div>
+
+    <div id="choiceBox" class="choice-box" hidden></div>
+
+    <div id="dialogue" class="dialogue">
+      <div class="name-row">
+        <span id="namePlate" class="name-plate"> </span>
+        <button id="btnPlayVoice" class="voice-btn" hidden>VOICE</button>
+      </div>
+      <p id="dialogueText" class="dialogue-text"></p>
+      <span class="next-mark"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOG OVERLAY ===== -->
+<div id="logOverlay" class="overlay" hidden>
+  <div class="overlay-panel">
+    <div class="overlay-head"><h2>LOG</h2><button class="close-btn" data-close="logOverlay">閉じる</button></div>
+    <div id="logList" class="log-list"></div>
+  </div>
+</div>
+
+<!-- ===== CHAPTER OVERLAY ===== -->
+<div id="chapterOverlay" class="overlay" hidden>
+  <div class="overlay-panel">
+    <div class="overlay-head"><h2>CHAPTER</h2><button class="close-btn" data-close="chapterOverlay">閉じる</button></div>
+    <div id="chapterList" class="chapter-list"></div>
+  </div>
+</div>
+
+<!-- ===== CREDITS OVERLAY ===== -->
+<div id="creditsOverlay" class="overlay" hidden>
+  <div class="overlay-panel">
+    <div class="overlay-head"><h2>CREDITS</h2><button class="close-btn" data-close="creditsOverlay">閉じる</button></div>
+    <div class="credits-body">
+      <p class="credits-game">ABYSS — 観測記録ノベル</p>
+      <dl>
+        <dt>原作・制作</dt><dd>ぱんだ</dd>
+        <dt>登場する対象</dt><dd>NO.01 クロノ / NO.04 アリス / NO.07 ノクス / NO.09 仮名2025 / NO.11 エコー / NO.13 レプリカ / NO.15 ヴェール / NO.19 グラビティ / NO.24 オラクル / NO.99 アビス・コア</dd>
+        <dt>音声（収録予定）</dt><dd>
+          施設システム音声：VOICEVOX:ナースロボ＿タイプＴ<br>
+          NO.01 クロノ：VOICEVOX:離途（シリアス）<br>
+          NO.04 アリス：VOICEVOX:小夜/SAYO<br>
+          NO.07 ノクス：VOICEVOX:青山龍星（囁き）<br>
+          NO.09 仮名2025：VOICEVOX:満別花丸（ボーイ）<br>
+          NO.11 エコー：VOICEVOX:冥鳴ひまり<br>
+          NO.13 レプリカ：VOICEVOX:Voidoll<br>
+          NO.15 ヴェール：VOICEVOX:WhiteCUL<br>
+          NO.19 グラビティ：VOICEVOX:玄野武宏<br>
+          NO.24 オラクル：VOICEVOX:No.7<br>
+          NO.99 アビス・コア：VOICEVOX:つくよみちゃん
+        </dd>
+      </dl>
+      <p class="credits-note">音声はすべて収録予定です。収録が完了した声から順に、ゲーム内で再生されるようになります。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ENDING OVERLAY ===== -->
+<div id="endingOverlay" class="overlay" hidden>
+  <div class="overlay-panel ending-panel">
+    <p id="endingKicker" class="ending-kicker">ENDING</p>
+    <h2 id="endingTitle"></h2>
+    <p id="endingText"></p>
+    <button id="btnEndingTitle" class="menu-btn primary">タイトルへ戻る</button>
+  </div>
+</div>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
