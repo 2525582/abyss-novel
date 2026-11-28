@@ -41,7 +41,7 @@ ABYSS組（全10体）を題材にした、ブラウザで遊べるノベルゲ�
 | NO.15 ヴェール | WhiteCUL | VOICEVOX:WhiteCUL |
 | NO.19 グラビティ | 玄野武宏 | VOICEVOX:玄野武宏 |
 | NO.24 オラクル | No.7 | VOICEVOX:No.7 |
-| NO.99 アビス・コア | つくよみちゃん | VOICEVOX:つくよみちゃん |
+| NO.99 アビス・コア | あいえるたん | VOICEVOX:あいえるたん |
 
 ゲーム内の CREDITS 画面にも、上記を「収録予定」として全員分表示しています。
 `script.js` 冒頭の `VOICE_CAST` が対応表の元データです。

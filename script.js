@@ -24,7 +24,7 @@ replica: { label: "レプリカ", credit: "VOICEVOX:Voidoll", filePrefix: "repli
 veil: { label: "ヴェール", credit: "VOICEVOX:WhiteCUL", filePrefix: "veil"},
 gravity: { label: "グラビティ", credit: "VOICEVOX:玄野武宏", filePrefix: "gravity"},
 oracle: { label: "オラクル", credit: "VOICEVOX:No.7", filePrefix: "oracle"},
-core: { label: "アビス・コア", credit: "VOICEVOX:つくよみちゃん", filePrefix: "core"}
+core: { label: "アビス・コア", credit: "VOICEVOX:あいえるたん", filePrefix: "core"}
 /* 計画メモ（表示しない）：棘薔薇など他作品キャラの声には VOICEVOX:栗田まろん を候補とする */
 };
 
